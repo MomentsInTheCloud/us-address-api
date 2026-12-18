@@ -1,6 +1,6 @@
 {
   "name": "us-address-api",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "US address autocomplete & validation: a typed client, a drop-in React <AddressInput />, and no API key needed for your first calls. https://usaddress.dev",
   "keywords": [
     "address",
@@ -15,6 +15,13 @@
     "mcp"
   ],
   "homepage": "https://usaddress.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MomentsInTheCloud/us-address-api.git"
+  },
+  "bugs": {
+    "url": "https://github.com/MomentsInTheCloud/us-address-api/issues"
+  },
   "license": "MIT",
   "type": "module",
   "sideEffects": false,
@@ -60,12 +67,5 @@
     "react-dom": "^19.3.1",
     "typescript": "^5.9.3",
     "vitest": "^2.1.9"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/MomentsInTheCloud/us-address-api.git"
-  },
-  "bugs": {
-    "url": "https://github.com/MomentsInTheCloud/us-address-api/issues"
   }
 }
