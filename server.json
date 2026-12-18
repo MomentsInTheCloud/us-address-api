@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "dev.usaddress/us-address-api",
+  "title": "US Address API",
+  "description": "US address autocomplete and validation. Form-ready components. No API key needed to start.",
+  "version": "0.1.0",
+  "websiteUrl": "https://usaddress.dev",
+  "repository": {
+    "url": "https://github.com/MomentsInTheCloud/us-address-api",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.usaddress.dev/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Optional: Bearer tk_… key, for more than the free no-key allowance",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

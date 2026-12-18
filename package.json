@@ -1,0 +1,71 @@
+{
+  "name": "us-address-api",
+  "version": "0.1.0",
+  "description": "US address autocomplete & validation: a typed client, a drop-in React <AddressInput />, and no API key needed for your first calls. https://usaddress.dev",
+  "keywords": [
+    "address",
+    "autocomplete",
+    "validation",
+    "us-address",
+    "address-autocomplete",
+    "address-validation",
+    "zip",
+    "usps",
+    "react",
+    "mcp"
+  ],
+  "homepage": "https://usaddress.dev",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./react": {
+      "types": "./dist/react.d.ts",
+      "default": "./dist/react.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^5.9.3",
+    "vitest": "^2.1.9"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MomentsInTheCloud/us-address-api.git"
+  },
+  "bugs": {
+    "url": "https://github.com/MomentsInTheCloud/us-address-api/issues"
+  }
+}

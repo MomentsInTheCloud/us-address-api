@@ -1,0 +1,54 @@
+<!doctype html>
+<!--
+  Address autocomplete in a plain web page, no build step and no key.
+  A website gets a small daily allowance with no key. For more, make a
+  publishable key (pk_…) locked to your website and pass it as apiKey.
+  Never put your secret key (tk_…) in a page.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>US address autocomplete</title>
+  </head>
+  <body>
+    <label for="addr">Street address</label>
+    <input id="addr" autocomplete="off" size="50" />
+    <ul id="list"></ul>
+    <p>
+      <input id="line1" placeholder="Address line 1" />
+      <input id="line2" placeholder="Apt, suite" />
+      <input id="city" placeholder="City" />
+      <input id="state" placeholder="State" size="3" />
+      <input id="zip" placeholder="ZIP" size="6" />
+    </p>
+    <script type="module">
+      import {
+        createClient,
+        createAddressAutocomplete,
+      } from 'https://esm.sh/us-address-api'
+
+      const input = document.getElementById('addr')
+      const list = document.getElementById('list')
+      const ac = createAddressAutocomplete({
+        client: createClient(), // or createClient({ apiKey: 'pk_…' })
+        onSelect: (s) => {
+          for (const f of ['line1', 'line2', 'city', 'state', 'zip'])
+            document.getElementById(f).value = s.components[f] ?? ''
+          input.value = s.formatted
+        },
+      })
+
+      input.addEventListener('input', () => ac.setInput(input.value))
+      ac.subscribe((state) => {
+        list.replaceChildren(
+          ...(state.open ? state.suggestions : []).map((s, i) => {
+            const li = document.createElement('li')
+            li.textContent = s.formatted
+            li.onmousedown = () => ac.select(i)
+            return li
+          }),
+        )
+      })
+    </script>
+  </body>
+</html>
