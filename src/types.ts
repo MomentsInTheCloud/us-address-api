@@ -93,17 +93,19 @@ export interface Suggestion {
   distance_m?: number | null
 }
 
-/** `exact`: found at the house number and place given. `partial`: a
- * candidate exists but does not match (your input is echoed, not replaced).
- * `none`: nothing found. Not a USPS deliverability check. */
+/** `exact`: found at the house number and place given. `partial`: found, but
+ * its position is an estimate along the street, so the house number isn't
+ * confirmed. `none`: not found; your input comes back and `lat`/`lon` are
+ * `null`. Not a USPS deliverability check. */
 export type MatchLevel = 'exact' | 'partial' | 'none'
 
 export interface ValidateResult {
   formatted: string
   components: AddressComponents
   match: MatchLevel
-  lat: number
-  lon: number
+  /** `null` when the place is unknown: always on `none`. */
+  lat: number | null
+  lon: number | null
   distance_m?: number | null
 }
 

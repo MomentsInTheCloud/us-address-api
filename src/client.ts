@@ -12,7 +12,7 @@ import type {
 
 export const DEFAULT_BASE_URL = 'https://api.usaddress.dev'
 export const DEFAULT_TIMEOUT_MS = 10_000
-export const SDK_VERSION = '0.1.1'
+export const SDK_VERSION = '0.1.2'
 
 export interface ClientOptions {
   /** A `tk_…` key from `register()`. Omit it to call with no key (a small

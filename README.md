@@ -59,9 +59,9 @@ await client.validate('393 W Forest Oaks Dr Apt 4, Sanford, NC 27330')
 await client.validate({ line1: '393 W Forest Oaks Dr', line2: 'Apt 4', zip: '27330' })
 ```
 
-- `exact`: the address is in the index at the house number and place you gave. `formatted` and `components` are its canonical form. A unit you sent is kept.
-- `partial`: a candidate exists but doesn't match. Your input is echoed back, not replaced. Offer `autocomplete` on the same text.
-- `none`: nothing found.
+- `exact`: we found the address at the house number and place you gave. `formatted` and `components` are its canonical form. A unit you sent is kept.
+- `partial`: found, but its position is an estimate along the street, so the house number isn't confirmed. Ask the user to check it.
+- `none`: not found. Your input comes back, and `lat` and `lon` are `null`. Offer `autocomplete` on the same text.
 
 `match` is not a USPS deliverability check.
 

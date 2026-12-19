@@ -1,6 +1,6 @@
 {
   "name": "us-address-api",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "US address autocomplete & validation: a typed client, a drop-in React <AddressInput />, and no API key needed for your first calls. https://usaddress.dev",
   "keywords": [
     "address",
