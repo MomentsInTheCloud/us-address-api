@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "us-address-api": {
+      "type": "http",
+      "url": "https://api.usaddress.dev/mcp"
+    }
+  }
+}

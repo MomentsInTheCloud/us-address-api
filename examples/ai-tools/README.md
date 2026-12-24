@@ -4,6 +4,15 @@ The API is also a remote MCP server: `https://api.usaddress.dev/mcp` (Streamable
 
 ## Claude Code
 
+Install the plugin, which adds the tools and a skill for building address forms:
+
+```sh
+claude plugin marketplace add MomentsInTheCloud/us-address-api
+claude plugin install us-address-api@usaddress
+```
+
+Or add the tools alone:
+
 ```sh
 claude mcp add --transport http us-address-api https://api.usaddress.dev/mcp
 # with a key:

@@ -1,0 +1,14 @@
+{
+  "name": "us-address-api",
+  "version": "0.1.0",
+  "description": "Look up and check US addresses, and add an address field to your app. Works with no key.",
+  "author": {
+    "name": "US Address API",
+    "url": "https://usaddress.dev"
+  },
+  "homepage": "https://usaddress.dev/docs/mcp/",
+  "repository": "https://github.com/MomentsInTheCloud/us-address-api",
+  "license": "MIT",
+  "keywords": ["address", "autocomplete", "validation", "us-address", "forms"],
+  "privacyPolicyUrl": "https://usaddress.dev/privacy/"
+}

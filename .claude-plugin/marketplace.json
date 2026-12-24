@@ -1,0 +1,14 @@
+{
+  "name": "usaddress",
+  "description": "US Address API for Claude Code: look up and check US addresses, and add address fields to your app.",
+  "owner": {
+    "name": "US Address API"
+  },
+  "plugins": [
+    {
+      "name": "us-address-api",
+      "source": "./claude-plugin",
+      "description": "Look up and check US addresses, and add an address field to your app. Works with no key."
+    }
+  ]
+}
